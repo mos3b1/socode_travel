@@ -26,6 +26,7 @@ export function Navbar() {
         <nav className="hidden items-center gap-6 md:flex">
           <NavLink href="/spots" label="Spots" />
           <NavLink href="/trips" label="Trips" />
+          <NavLink href="/about" label="About" />
         </nav>
 
    
