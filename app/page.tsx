@@ -23,7 +23,7 @@ export default function HomePage() {
           <p className="mb-5 inline-block rounded-full border border-white/25 bg-[#fdcb28]/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/90 backdrop-blur-sm">
             Rihla Community
           </p>
-          <h1 className="max-w-4xl text-6xl  font-bold leading-[0.95] text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] ">
+          <h1 className="max-w-4xl text-6xl font-bold leading-[0.95] text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)]" style={{ fontFamily: 'var(--font-lexend-deca)' }}>
             Experience the World,
             <br className="hidden md:block" /> Not Just the Map
           </h1>
