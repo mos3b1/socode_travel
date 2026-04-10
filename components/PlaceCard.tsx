@@ -25,7 +25,7 @@ export function PlaceCard({ place }: { place: PlaceCardData }) {
             className="object-cover transition duration-500 group-hover:scale-105"
             sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
           />
-          <span className="absolute left-3 top-3 rounded-full bg-[#AAFF00] px-3 py-1 text-xs font-semibold text-[#1A3A2A]">
+          <span className="absolute left-3 top-3 rounded-full bg-[#fdcb28] px-3 py-1 text-xs font-semibold text-[#1A3A2A]">
             {place.category}
           </span>
         </div>
@@ -40,7 +40,7 @@ export function PlaceCard({ place }: { place: PlaceCardData }) {
               </span>
             </div>
             <div className="flex items-center gap-1 text-sm font-semibold text-[#1A3A2A]">
-              <Star className="h-4 w-4 fill-[#AAFF00] text-[#AAFF00]" />
+              <Star className="h-4 w-4 fill-[#fdcb28] text-[#fdcb28]" />
               <span>{(place.rating ?? 0).toFixed(1)}</span>
             </div>
           </div>

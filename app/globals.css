@@ -7,24 +7,13 @@
   --foreground: #171717;
   --foreground-heading: #1A3A2A;
   --primary: #fdcb28;
-  --primary-hover: #9AEF00;
+  --primary-hover: #93cd28;
   --card: #ffffff;
   --card-foreground: #171717;
   --border: #e5e5e5;
   --input: #e5e5e5;
   --ring: #1A3A2A;
   --radius: 0.625rem;
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: 'Inter', sans-serif;
-}
-
-h1, h2, h3, h4, h5, h6 {
-  font-family: 'Syne', sans-serif;
-  color: var(--foreground-heading);
 }
 
 /* Remove dark mode */
@@ -34,6 +23,14 @@ h1, h2, h3, h4, h5, h6 {
     --foreground: #171717;
   }
 }
+
+*{
+  font-family: "Lexend Deca", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 600;
+  font-style: normal;
+}
+
 
 /* Card hover animation */
 .card-hover {

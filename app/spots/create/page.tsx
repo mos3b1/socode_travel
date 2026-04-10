@@ -125,7 +125,7 @@ export default function CreateSpotPage() {
     <div className="min-h-screen bg-[#f8f8f5]">
       <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
         <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-[#1A3A2A]">Create Spot</h1>
+          <h1 className="text-3xl ">Create Spot</h1>
           <Link href="/spots" className="text-sm font-semibold text-[#1A3A2A] hover:text-[#5f8a00]">Back</Link>
         </div>
 

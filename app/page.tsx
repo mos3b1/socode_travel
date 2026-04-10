@@ -2,110 +2,77 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight } from "lucide-react";
-import { PlaceCard } from "@/components/PlaceCard";
-import { TripCard } from "@/components/TripCard";
-import { EmptyState } from "@/components/EmptyState";
-import { LoadingSkeleton } from "@/components/LoadingSkeleton";
-import { mockPlaces, mockStates, mockTrips } from "@/lib/mockData";
+import { ArrowRight, Globe, Star, Users } from "lucide-react";
+import { FaqSection } from "@/components/FaqSection";
+import { OurServices } from "@/components/OurServices";
+import { WhyChooseUs } from "@/components/WhyChooseUs";
 
 export default function HomePage() {
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 600);
-    return () => clearTimeout(timer);
-  }, []);
-
   return (
     <div className="min-h-screen bg-[#f8f8f5]">
-      <section className="relative h-[65vh] min-h-[420px] w-full overflow-hidden">
+      <section className="relative h-[76vh] min-h-130 w-full overflow-hidden">
         <Image
-          src="https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1920&q=80"
-          alt="Algeria landscape"
+          src="/home.png"
+          alt="Aerial ocean travel view"
           fill
           priority
           className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/70 via-black/45 to-black/20" />
-        <div className="relative mx-auto flex h-full max-w-7xl items-end px-4 pb-12 sm:px-6">
-          <div className="max-w-2xl text-white">
-            <p className="mb-3 inline-block rounded-full border border-white/30 bg-white/10 px-3 py-1 text-xs uppercase tracking-[0.2em]">
-              Rihla Community
-            </p>
-            <h1 className="text-4xl font-bold leading-tight md:text-6xl">Find your next adventure in Algeria</h1>
-            <p className="mt-4 max-w-xl text-sm text-white/85 md:text-base">
-              Discover hidden places, join authentic trips, and explore Algeria with travelers who love nature and culture.
-            </p>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link href="/spots" className="rounded-full bg-[#AAFF00] px-5 py-3 text-sm font-semibold text-[#1A3A2A] transition hover:bg-[#97e600]">
-                Explore Spots
-              </Link>
-              <Link href="/trips" className="rounded-full border border-white/40 px-5 py-3 text-sm font-medium transition hover:bg-white/10">
-                Browse Trips
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <div className="mb-6 flex items-center justify-between">
-          <h2 className="text-3xl font-bold text-[#1A3A2A]">Popular Spots</h2>
-          <Link href="/spots" className="inline-flex items-center gap-1 text-sm font-semibold text-[#1A3A2A] hover:text-[#5f8a00]">
-            View all <ArrowRight className="h-4 w-4" />
-          </Link>
-        </div>
-        {loading ? (
-          <LoadingSkeleton count={3} />
-        ) : mockPlaces.length ? (
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {mockPlaces.slice(0, 3).map((place) => (
-              <PlaceCard key={place.id} place={place} />
-            ))}
-          </div>
-        ) : (
-          <EmptyState title="No spots yet" message="Spots will appear here as soon as they are available." icon="map" />
-        )}
-      </section>
-
-      <section className="bg-white">
-        <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-          <div className="mb-6 flex items-center justify-between">
-            <h2 className="text-3xl font-bold text-[#1A3A2A]">Upcoming Trips</h2>
-            <Link href="/trips" className="inline-flex items-center gap-1 text-sm font-semibold text-[#1A3A2A] hover:text-[#5f8a00]">
-              View all <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-          {loading ? (
-            <LoadingSkeleton count={3} />
-          ) : mockTrips.length ? (
-            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-              {mockTrips.slice(0, 3).map((trip) => (
-                <TripCard key={trip.id} trip={trip} />
-              ))}
-            </div>
-          ) : (
-            <EmptyState title="No trips planned" message="Create the first community trip now." icon="compass" />
-          )}
-        </div>
-      </section>
-
-      <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
-        <h2 className="mb-6 text-3xl font-bold text-[#1A3A2A]">Explore By Wilaya</h2>
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {mockStates.map((state) => (
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_10%,rgba(12,136,166,0.35),transparent_38%),linear-gradient(180deg,rgba(6,38,64,0.18)_0%,rgba(3,22,36,0.58)_55%,rgba(2,12,24,0.8)_100%)]" />
+        <div className="relative mx-auto flex h-full max-w-7xl flex-col items-center justify-center px-4 pb-12 pt-16 text-center text-white sm:px-6">
+          <p className="mb-5 inline-block rounded-full border border-white/25 bg-[#fdcb28]/65 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.22em] text-white/90 backdrop-blur-sm">
+            Rihla Community
+          </p>
+          <h1 className="max-w-4xl text-6xl  font-bold leading-[0.95] text-white drop-shadow-[0_6px_18px_rgba(0,0,0,0.45)] ">
+            Experience the World,
+            <br className="hidden md:block" /> Not Just the Map
+          </h1>
+          <p className="mt-6 max-w-2xl text-base text-white/90 md:text-2xl">
+            Curated journeys designed to be felt, not rushed.
+          </p>
+          <div className="mt-9 flex flex-wrap justify-center gap-3">
             <Link
-              key={state.id}
-              href={`/spots?state=${encodeURIComponent(state.name)}`}
-              className="rounded-xl border border-neutral-200 bg-white px-4 py-5 text-center text-sm font-semibold text-[#1A3A2A] transition hover:-translate-y-0.5 hover:border-[#AAFF00] hover:shadow-md"
+              href="/trips"
+              className="group inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-base font-semibold text-[#10223a] shadow-lg transition hover:-translate-y-0.5 hover:shadow-xl"
             >
-              {state.name}
+              Book a trip
+              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[#f3f6f8] transition group-hover:bg-[#e8eef2]">
+                <ArrowRight className="h-4 w-4" />
+              </span>
             </Link>
-          ))}
+            <Link
+              href="/spots"
+              className="rounded-full border border-white/45 bg-white/10 px-6 py-3 text-base font-medium backdrop-blur-sm transition hover:bg-white/20"
+            >
+              Explore spots
+            </Link>
+          </div>
+
+          <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-white/95 md:text-lg">
+            <span className="inline-flex items-center gap-2">
+              <Star className="h-5 w-5" />
+              4.9 stars (541k reviews)
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Users className="h-5 w-5" />
+              50k travellers
+            </span>
+            <span className="inline-flex items-center gap-2">
+              <Globe className="h-5 w-5" />
+              1+ million followers
+            </span>
+          </div>
+          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-linear-to-t from-[#f8f8f5] via-[#f8f8f5]/65 to-transparent" />
+        </div>
+        <div className="relative mx-auto -mt-4 max-w-7xl px-4 pb-4 sm:px-6">
+          <div className="h-0 w-full" />
         </div>
       </section>
+
+      <OurServices />
+      <WhyChooseUs />
+      <FaqSection />
+
     </div>
   );
 }
