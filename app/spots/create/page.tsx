@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { EmptyState } from "@/components/EmptyState";
 import { createPlace } from "@/lib/api";
 
 const CATEGORY_OPTIONS = ["Nature", "City", "Fun"] as const;
@@ -23,12 +22,11 @@ const TYPE_OPTIONS = [
   "SHOPPING_MALL",
 ] as const;
 
+const DEFAULT_CREATOR_UUID = "63d744fd-e83f-414a-8bc7-a520c07606b5";
+
 export default function CreateSpotPage() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [createdPlaceId, setCreatedPlaceId] = useState("");
-  const [createdInTestMode, setCreatedInTestMode] = useState(false);
-  const [testMode, setTestMode] = useState(true);
   const [error, setError] = useState("");
   const [formData, setFormData] = useState({
     name: "",
@@ -41,61 +39,30 @@ export default function CreateSpotPage() {
     mapsLink: "",
     grade: "3",
     type: "",
-    createdBy: "",
+    createdBy: DEFAULT_CREATOR_UUID,
     createdAt: "",
   });
   const [images, setImages] = useState<File[]>([]);
-
-  if (createdPlaceId) {
-    return (
-      <div className="mx-auto max-w-3xl px-4 py-16 sm:px-6">
-        <EmptyState
-          title="Spot submitted"
-          message={
-            createdInTestMode
-              ? "Test mode is enabled: spot creation was simulated locally."
-              : "Your spot was created successfully in the backend."
-          }
-          icon="map"
-          action={
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              {createdInTestMode ? null : (
-                <button
-                  type="button"
-                  onClick={() => router.push(`/spots/${createdPlaceId}`)}
-                  className="rounded-full bg-[#AAFF00] px-5 py-2 text-sm font-semibold text-[#1A3A2A]"
-                >
-                  Open created spot
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() => router.push("/spots")}
-                className="rounded-full border border-neutral-300 px-5 py-2 text-sm font-semibold text-[#1A3A2A]"
-              >
-                Back to spots
-              </button>
-            </div>
-          }
-        />
-      </div>
-    );
-  }
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
     setError("");
 
+    if (images.length === 0) {
+      setError("At least one image is required. Backend returns 500 when images are empty.");
+      return;
+    }
+
+    const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
+    if (!uuidPattern.test(formData.createdBy.trim())) {
+      setError("createdBy must be a valid UUID.");
+      return;
+    }
+
     try {
       setIsSubmitting(true);
 
-      if (testMode) {
-        setCreatedInTestMode(true);
-        setCreatedPlaceId(`test-${Date.now()}`);
-        return;
-      }
-
-      const created = await createPlace({
+      await createPlace({
         name: formData.name,
         description: formData.description,
         city: Number(formData.city),
@@ -111,50 +78,40 @@ export default function CreateSpotPage() {
         images,
       });
 
-      setCreatedInTestMode(false);
-      setCreatedPlaceId(created.id);
+      router.push("/spots");
     } catch (submitError) {
       console.error(submitError);
-      setError(submitError instanceof Error ? submitError.message : "Failed to create place.");
+      setError(submitError instanceof Error ? submitError.message : "Failed to create spot.");
     } finally {
       setIsSubmitting(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f8f5]">
-      <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
+    <div className="min-h-screen">
+      <div className="rihla-shell max-w-3xl px-4 py-10 sm:px-6">
         <div className="mb-6 flex items-center justify-between">
-          <h1 className="text-3xl font-bold text-[#1A3A2A]">Create Spot</h1>
-          <Link href="/spots" className="text-sm font-semibold text-[#1A3A2A] hover:text-[#5f8a00]">Back</Link>
+          <h1 className="text-3xl font-bold text-[#1f3c38]">Create Spot</h1>
+          <Link href="/spots" className="text-sm font-semibold text-[#1f5e54] hover:text-[#184942]">Back</Link>
         </div>
 
-        <form onSubmit={onSubmit} className="space-y-4 rounded-2xl border border-neutral-200 bg-white p-6">
-          <label className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-[#f8f8f5] px-4 py-3 text-sm font-medium text-[#1A3A2A]">
-            <input
-              type="checkbox"
-              checked={testMode}
-              onChange={(event) => setTestMode(event.target.checked)}
-            />
-            Test mode (skip backend create)
-          </label>
-
-          <label className="block text-sm font-medium text-[#1A3A2A]">
+        <form onSubmit={onSubmit} className="rihla-panel space-y-4 p-6">
+          <label className="block text-sm font-medium text-[#1f3c38]">
             Spot Name
-            <input value={formData.name} onChange={(event) => setFormData((prev) => ({ ...prev, name: event.target.value }))} required placeholder="Spot name" className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+            <input value={formData.name} onChange={(event) => setFormData((prev) => ({ ...prev, name: event.target.value }))} required placeholder="Spot name" className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
           </label>
-          <label className="block text-sm font-medium text-[#1A3A2A]">
+          <label className="block text-sm font-medium text-[#1f3c38]">
             Description
-            <textarea value={formData.description} onChange={(event) => setFormData((prev) => ({ ...prev, description: event.target.value }))} required placeholder="Describe this place" rows={4} className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+            <textarea value={formData.description} onChange={(event) => setFormData((prev) => ({ ...prev, description: event.target.value }))} required placeholder="Describe this place" rows={4} className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
           </label>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="block text-sm font-medium text-[#1A3A2A]">
+            <label className="block text-sm font-medium text-[#1f3c38]">
               City ID
-              <input type="number" value={formData.city} onChange={(event) => setFormData((prev) => ({ ...prev, city: event.target.value }))} required placeholder="1" className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+              <input type="number" value={formData.city} onChange={(event) => setFormData((prev) => ({ ...prev, city: event.target.value }))} required placeholder="1" className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
             </label>
-            <label className="block text-sm font-medium text-[#1A3A2A]">
+            <label className="block text-sm font-medium text-[#1f3c38]">
               Category
-              <select value={formData.category} onChange={(event) => setFormData((prev) => ({ ...prev, category: event.target.value }))} required className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2">
+              <select value={formData.category} onChange={(event) => setFormData((prev) => ({ ...prev, category: event.target.value }))} required className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2">
                 {CATEGORY_OPTIONS.map((category) => (
                   <option key={category} value={category}>{category}</option>
                 ))}
@@ -182,57 +139,58 @@ export default function CreateSpotPage() {
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-            <label className="block text-sm font-medium text-[#1A3A2A]">
+            <label className="block text-sm font-medium text-[#1f3c38]">
               Price Range
-              <input value={formData.priceRange} onChange={(event) => setFormData((prev) => ({ ...prev, priceRange: event.target.value }))} required placeholder="low" className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+              <input value={formData.priceRange} onChange={(event) => setFormData((prev) => ({ ...prev, priceRange: event.target.value }))} required placeholder="low" className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
             </label>
-            <label className="block text-sm font-medium text-[#1A3A2A]">
+            <label className="block text-sm font-medium text-[#1f3c38]">
               Grade
-              <input type="number" min={0} max={5} value={formData.grade} onChange={(event) => setFormData((prev) => ({ ...prev, grade: event.target.value }))} required className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+              <input type="number" min={0} max={5} value={formData.grade} onChange={(event) => setFormData((prev) => ({ ...prev, grade: event.target.value }))} required className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
             </label>
           </div>
 
-          <label className="block text-sm font-medium text-[#1A3A2A]">
+          <label className="block text-sm font-medium text-[#1f3c38]">
             Maps Link
-            <input value={formData.mapsLink} onChange={(event) => setFormData((prev) => ({ ...prev, mapsLink: event.target.value }))} required placeholder="https://..." className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+            <input value={formData.mapsLink} onChange={(event) => setFormData((prev) => ({ ...prev, mapsLink: event.target.value }))} required placeholder="https://..." className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
           </label>
 
-          <label className="block text-sm font-medium text-[#1A3A2A]">
+          <label className="block text-sm font-medium text-[#1f3c38]">
             Type (optional)
-            <select value={formData.type} onChange={(event) => setFormData((prev) => ({ ...prev, type: event.target.value }))} className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2">
+            <select value={formData.type} onChange={(event) => setFormData((prev) => ({ ...prev, type: event.target.value }))} className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2">
               {TYPE_OPTIONS.map((type) => (
                 <option key={type || "none"} value={type}>{type || "No type"}</option>
               ))}
             </select>
           </label>
 
-          <label className="block text-sm font-medium text-[#1A3A2A]">
-            Images (optional, can select multiple)
+          <label className="block text-sm font-medium text-[#1f3c38]">
+            Images (required, can select multiple)
             <input
               type="file"
               accept="image/*"
               multiple
               onChange={(event) => setImages(Array.from(event.target.files ?? []))}
-              className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2"
+              className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2"
+              required
             />
           </label>
 
           <details className="rounded-xl border border-neutral-200 p-3 text-sm text-neutral-700">
-            <summary className="cursor-pointer font-semibold text-[#1A3A2A]">Advanced fields (optional)</summary>
+            <summary className="cursor-pointer font-semibold text-[#1f3c38]">Advanced fields (optional)</summary>
             <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
-              <label className="block text-sm font-medium text-[#1A3A2A]">
+              <label className="block text-sm font-medium text-[#1f3c38]">
                 createdBy (UUID)
-                <input value={formData.createdBy} onChange={(event) => setFormData((prev) => ({ ...prev, createdBy: event.target.value }))} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+                <input value={formData.createdBy} onChange={(event) => setFormData((prev) => ({ ...prev, createdBy: event.target.value }))} placeholder="xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx" className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
               </label>
-              <label className="block text-sm font-medium text-[#1A3A2A]">
+              <label className="block text-sm font-medium text-[#1f3c38]">
                 createdAt (ISO date-time)
-                <input value={formData.createdAt} onChange={(event) => setFormData((prev) => ({ ...prev, createdAt: event.target.value }))} placeholder="2026-04-10T19:09:27.270Z" className="mt-1 w-full rounded-xl border border-neutral-200 px-4 py-3 text-sm outline-none ring-[#AAFF00] focus:ring-2" />
+                <input value={formData.createdAt} onChange={(event) => setFormData((prev) => ({ ...prev, createdAt: event.target.value }))} placeholder="2026-04-10T19:09:27.270Z" className="mt-1 w-full rounded-xl border border-[#d7cebd] bg-[#fffef8] px-4 py-3 text-sm outline-none ring-[#1f6d60] focus:ring-2" />
               </label>
             </div>
           </details>
 
           {error ? <p className="text-sm text-red-600">{error}</p> : null}
-          <button disabled={isSubmitting} className="w-full rounded-xl bg-[#AAFF00] px-5 py-3 text-sm font-semibold text-[#1A3A2A] transition hover:bg-[#97e600] disabled:opacity-70">
+          <button disabled={isSubmitting} className="w-full rounded-xl bg-[#1f6d60] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#19594f] disabled:opacity-70">
             {isSubmitting ? "Creating..." : "Create Spot"}
           </button>
         </form>

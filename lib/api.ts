@@ -45,6 +45,115 @@ export interface ApiPlaceDto {
   type: string;
 }
 
+export interface ApiFavoriteDto {
+  id: number;
+  user: string;
+  place: string;
+  city: number;
+  tripType: string;
+  targetGroup: string;
+  budgetLevel: string;
+  preferences: string;
+  places: string[];
+}
+
+export interface ApiTripPlaceDto {
+  id: number;
+  trip: string;
+  place: string | ApiPlaceDto;
+  orderInTrip: number;
+}
+
+export interface ApiCityDto {
+  id: number;
+  name: string;
+  state: number;
+}
+
+export interface MatchTripDto {
+  id: string;
+  title: string;
+  description: string;
+  maxPeople: number;
+  currentPeople: number;
+  meetingPoint: string;
+  tripDate: string;
+  estimatedDays: number;
+  contactInfo: string;
+  status: string;
+}
+
+export interface ApiTripDto {
+  tripId: string;
+  city: number;
+  tripType: string;
+  targetGroup: string;
+  budgetLevel: string;
+  preferences: string;
+  createdAt: string;
+  matchTrip?: MatchTripDto;
+  places: ApiTripPlaceDto[];
+}
+
+export interface UpdateTripPayload {
+  city?: number;
+  tripType?: string;
+  targetGroup?: string;
+  budgetLevel?: string;
+  preferences?: string;
+  places?: string[];
+  creator?: string;
+  title?: string;
+  description?: string;
+  maxPeople?: number;
+  currentPeople?: number;
+  meetingPoint?: string;
+  tripDate?: string;
+  estimatedDays?: number;
+  contactInfo?: string;
+  status?: string;
+}
+
+// Shape returned by PUT /api/v1/trips/{id} — matches backend response
+export interface UpdateTripResponse {
+  tripId: string;
+  city: number;
+  tripType: string;
+  targetGroup: string;
+  budgetLevel: string;
+  createdAt: string;
+  matchTrip?: MatchTripDto;
+  places?: ApiTripPlaceDto[];
+}
+
+export interface CreateTripPayload {
+  city: number;
+  tripType: string;
+  targetGroup: string;
+  budgetLevel: string;
+  preferences: string;
+  places: string[];
+  creator: string;
+  title: string;
+  description: string;
+  maxPeople: number;
+  currentPeople: number;
+  meetingPoint: string;
+  tripDate: string;
+  estimatedDays: number;
+  contactInfo: string;
+}
+
+export interface CreateFavoritePayload {
+  user: string;
+  city: number;
+  tripType: string;
+  targetGroup: string;
+  budgetLevel: string;
+  preferences: string;
+  places: string[];
+}
+
 export interface PagedResponse<T> {
   totalElements: number;
   totalPages: number;
@@ -167,7 +276,10 @@ async function fetchLiveAPI<T>(endpoint: string, options?: RequestInit): Promise
   });
 
   if (!response.ok) {
-    throw new Error(`Request failed: ${response.status}`);
+    const errorBody = await response.text().catch(() => "");
+    throw new Error(
+      `Request failed: ${response.status} ${response.statusText}${errorBody ? ` – ${errorBody}` : ""}`.trim(),
+    );
   }
 
   return (await response.json()) as T;
@@ -190,8 +302,218 @@ export async function getPlacesPage(params?: {
   return fetchLiveAPI<PagedResponse<ApiPlaceDto>>(`/api/v1/places?${query.toString()}`);
 }
 
+export async function getCitiesPage(params?: {
+  page?: number;
+  size?: number;
+  sort?: string[];
+}) {
+  const page = params?.page ?? 0;
+  const size = params?.size ?? 100; // Enough size to get most cities by default
+  const sort = params?.sort ?? [];
+
+  const query = new URLSearchParams();
+  query.set("page", String(page));
+  query.set("size", String(size));
+  sort.forEach((value) => query.append("sort", value));
+
+  return fetchLiveAPI<PagedResponse<ApiCityDto>>(`/api/v1/citys?${query.toString()}`);
+}
+
 export async function getPlaceById(id: string) {
   return fetchLiveAPI<ApiPlaceDto>(`/api/v1/places/${id}`);
+}
+
+export async function getTripsPage(params?: {
+  page?: number;
+  size?: number;
+  sort?: string[];
+}) {
+  const page = params?.page ?? 0;
+  const size = params?.size ?? 12;
+  const sort = params?.sort ?? [];
+
+  const query = new URLSearchParams();
+  query.set("page", String(page));
+  query.set("size", String(size));
+  sort.forEach((value) => query.append("sort", value));
+
+  return fetchLiveAPI<PagedResponse<ApiTripDto>>(`/api/v1/trips?${query.toString()}`);
+}
+
+export async function getTripById(id: string) {
+  return fetchLiveAPI<ApiTripDto>(`/api/v1/trips/${id}`);
+}
+
+export async function createTrip(payload: CreateTripPayload) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/trips`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Trip create failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
+  }
+
+  return (await response.json()) as ApiTripDto;
+}
+
+export async function updateTripById(id: string, payload: UpdateTripPayload) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/trips/${id}`, {
+    method: "PUT",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Trip update failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
+  }
+
+  return (await response.json()) as UpdateTripResponse;
+}
+
+export async function deleteTripById(id: string) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/trips/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Trip delete failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
+  }
+
+  return true;
+}
+
+export interface JoinTripPayload {
+  tripId: string;
+  userId: string;
+}
+
+export async function joinTrip(payload: JoinTripPayload) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/trips/join`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Join trip failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
+  }
+
+  return true;
+}
+
+export interface GenerateGroupsPayload {
+  cityId: number;
+  hasParking: boolean;
+  isFamilyFriendly: boolean;
+  priceRange: string;
+  type?: string;  // Made optional - backend fails if empty string sent
+  groupSize: number;
+}
+
+export interface GeneratedGroup {
+  filters: {
+    cityId: number;
+    hasParking: boolean;
+    isFamilyFriendly: boolean;
+    priceRange: string;
+    type: string;
+    groupSize: number;
+  };
+  places: ApiPlaceDto[];
+}
+
+export async function generatePlaceGroups(payload: GenerateGroupsPayload) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/places/generate-groups`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(payload),
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Generate groups failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
+  }
+
+  return (await response.json()) as GeneratedGroup[];
+}
+
+export async function getFavoritesPage(params?: {
+  page?: number;
+  size?: number;
+  sort?: string[];
+}) {
+  const page = params?.page ?? 0;
+  const size = params?.size ?? 12;
+  const sort = params?.sort ?? [];
+
+  const query = new URLSearchParams();
+  query.set("page", String(page));
+  query.set("size", String(size));
+  sort.forEach((value) => query.append("sort", value));
+
+  return fetchLiveAPI<PagedResponse<ApiFavoriteDto>>(`/api/v1/favorites?${query.toString()}`);
+}
+
+export async function getFavoriteById(id: number) {
+  return fetchLiveAPI<ApiFavoriteDto>(`/api/v1/favorites/${id}`);
+}
+
+export async function createFavorite(payload: CreateFavoritePayload) {
+  return fetchLiveAPI<ApiFavoriteDto>("/api/v1/favorites", {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function deleteFavoriteById(id: number) {
+  const response = await fetch(`${API_BASE_URL}/api/v1/favorites/${id}`, {
+    method: "DELETE",
+    headers: {
+      "Content-Type": "application/json",
+    },
+    cache: "no-store",
+  });
+
+  if (!response.ok) {
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Favorite delete failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
+  }
+
+  return true;
 }
 
 export async function deletePlaceById(id: string) {
@@ -204,7 +526,10 @@ export async function deletePlaceById(id: string) {
   });
 
   if (!response.ok) {
-    throw new Error(`Delete failed: ${response.status}`);
+    const errorText = await response.text().catch(() => "");
+    throw new Error(
+      `Place delete failed: ${response.status} ${response.statusText}${errorText ? ` - ${errorText}` : ""}`.trim(),
+    );
   }
 
   return true;
@@ -262,6 +587,14 @@ export async function updatePlaceById(id: string, payload: UpdatePlacePayload) {
 }
 
 export async function createPlace(payload: CreatePlacePayload) {
+  if (!payload.images || payload.images.length === 0) {
+    throw new Error("Create failed: backend currently requires at least one image file.");
+  }
+
+  if (!payload.createdBy?.trim()) {
+    throw new Error("Create failed: backend requires createdBy UUID.");
+  }
+
   const formData = new FormData();
   const allowedCategories = new Set(["Nature", "City", "Fun"]);
   const allowedTypes = new Set([
@@ -293,9 +626,7 @@ export async function createPlace(payload: CreatePlacePayload) {
     formData.append("type", payload.type);
   }
 
-  if (payload.createdBy?.trim()) {
-    formData.append("createdBy", payload.createdBy.trim());
-  }
+  formData.append("createdBy", payload.createdBy.trim());
 
   if (payload.createdAt?.trim()) {
     formData.append("createdAt", payload.createdAt.trim());

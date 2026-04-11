@@ -1,26 +1,28 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { DM_Sans, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "700"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
+  weight: ["500", "600", "700"],
 });
 
 export const metadata: Metadata = {
-  title: "Rihla - Discover Algeria's Hidden Gems",
-  description: "Join community trips and discover hidden spots across Algeria's beautiful wilayas. Plan your next adventure with Rihla.",
+  title: "Rihla | Travel Crafted In Algeria",
+  description: "Discover curated places, social trips, and favorite routes across Algeria with a premium travel experience.",
   keywords: ["Algeria", "travel", "trips", "spots", "nature", "adventure", "community"],
   openGraph: {
-    title: "Rihla - Community Travel Platform for Algeria",
-    description: "Discover hidden spots and join community trips across Algeria",
+    title: "Rihla | Travel Crafted In Algeria",
+    description: "Discover hidden spots and join distinctive community trips across Algeria.",
     type: "website",
   },
 };
@@ -33,9 +35,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${dmSans.variable} ${spaceGrotesk.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col bg-white">
+      <body className="min-h-full flex flex-col">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />
