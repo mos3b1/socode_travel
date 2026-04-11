@@ -6,7 +6,7 @@ import { ArrowRight, Globe, Star, Users } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
 import { OurServices } from "@/components/OurServices";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
-import SomeMemories from "@/components/SomeMemories";
+// import SomeMemories from "@/components/SomeMemories";
 import CtaSection from "@/components/CtaSection";
 
 export default function HomePage() {
@@ -49,8 +49,6 @@ export default function HomePage() {
               Explore some places
             </Link>
           </div>
-
-        
         </div>
         <div className="relative mx-auto -mt-4 max-w-7xl px-4 pb-4 sm:px-6">
           <div className="h-0 w-full" />
@@ -59,10 +57,8 @@ export default function HomePage() {
 
       <OurServices />
       <WhyChooseUs />
-      <SomeMemories />
       <FaqSection />
       <CtaSection />
-
     </div>
   );
 }

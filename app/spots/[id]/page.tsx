@@ -4,7 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
-import { Car, ExternalLink, MapPin, Pencil, Save, Star, Trash2, Users, X } from "lucide-react";
+import {
+  ExternalLink,
+  Pencil,
+  Save,
+  Trash2,
+  X,
+} from "lucide-react";
 import { EmptyState } from "@/components/EmptyState";
 import { LoadingSkeleton } from "@/components/LoadingSkeleton";
 import {
@@ -142,7 +148,10 @@ export default function SpotDetailPage() {
     }
   };
 
-  const updateField = <K extends keyof UpdatePlacePayload>(field: K, value: UpdatePlacePayload[K]) => {
+  const updateField = <K extends keyof UpdatePlacePayload>(
+    field: K,
+    value: UpdatePlacePayload[K],
+  ) => {
     setFormData((prev) => (prev ? { ...prev, [field]: value } : prev));
   };
 
@@ -164,7 +173,7 @@ export default function SpotDetailPage() {
           action={
             <Link
               href="/spots"
-              className="rounded-full bg-[#AAFF00] px-4 py-2 text-sm font-semibold text-[#1A3A2A]"
+              className="rounded-full bg-[#d4953d] px-4 py-2 text-sm font-semibold text-[#1A3A2A]"
             >
               Back to spots
             </Link>
@@ -175,67 +184,86 @@ export default function SpotDetailPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f8f8f5]">
-      <div className="relative h-[50vh] min-h-80 w-full overflow-hidden">
+    <div className="min-h-screen bg-[#e9edf1]">
+      <div className="relative h-[56vh] min-h-95 w-full overflow-hidden">
         <Image src={heroImage} alt={place.name} fill className="object-cover" priority />
-        <div className="absolute inset-0 bg-linear-to-t from-black/75 to-black/20" />
-        <div className="relative mx-auto flex h-full max-w-7xl items-end px-4 pb-8 sm:px-6">
-          <div className="text-white">
-            <p className="mb-2 inline-block rounded-full bg-[#AAFF00] px-3 py-1 text-xs font-semibold text-[#1A3A2A]">
-              {place.category}
-            </p>
-            <h1 className="text-4xl font-bold md:text-5xl">{place.name}</h1>
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-sm">
-              <span className="inline-flex items-center gap-1">
-                <MapPin className="h-4 w-4" />
-                City #{place.city}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Star className="h-4 w-4 fill-[#AAFF00] text-[#AAFF00]" />
-                {(place.grade ?? 0).toFixed(1)}
-              </span>
-              <span className="inline-flex items-center gap-1">
-                <Users className="h-4 w-4" />
-                {place.type}
-              </span>
-            </div>
-          </div>
-        </div>
       </div>
 
-      <div className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-6">
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6">
-          <div className="flex flex-wrap items-center justify-between gap-4">
+      <div className="relative z-10 mx-auto -mt-28 max-w-5xl px-4 sm:px-6">
+        <section className="rounded-4xl border border-[#dfe3e8] bg-[#f7f8fa] px-6 py-8 shadow-[0_20px_40px_rgba(5,18,34,0.12)] sm:px-10 sm:py-10">
+          <div className="flex flex-wrap items-start justify-between gap-4">
             <div>
-              <h2 className="text-2xl font-bold text-[#1A3A2A]">Actions</h2>
-              <p className="mt-1 text-sm text-neutral-600">Test update and delete endpoints from the frontend.</p>
+              <p className="inline-flex rounded-full border border-[#d6dce2] bg-white px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-[#3e4f57]">
+                {place.category}
+              </p>
+              <h1 className="mt-4 max-w-3xl  font-bold leading-[1.05] text-[#0c111d] sm:text-4xl">{place.name}</h1>
+              <p className="mt-4 text-lg text-[#59656f]">
+                <span>{new Date(place.createdAt).toLocaleDateString()}</span>
+                <span className="mx-2 text-[#9aa7b1]">|</span>
+                <span>City #{place.city}</span>
+              </p>
             </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setIsEditing((prev) => !prev);
-                  setSaveError("");
-                }}
-                className="inline-flex items-center gap-2 rounded-full border border-neutral-300 bg-white px-5 py-3 text-sm font-semibold text-[#1A3A2A] transition hover:border-[#AAFF00]"
-              >
-                {isEditing ? <X className="h-4 w-4" /> : <Pencil className="h-4 w-4" />}
-                {isEditing ? "Cancel Edit" : "Edit Place"}
-              </button>
-              <button
-                type="button"
-                onClick={() => void handleDelete()}
-                disabled={deleting}
-                className="inline-flex items-center gap-2 rounded-full bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:opacity-70"
-              >
-                <Trash2 className="h-4 w-4" />
-                {deleting ? "Deleting..." : "Delete Place"}
-              </button>
-            </div>
-          </div>
 
-          {isEditing && formData ? (
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+      
+          </div>
+        </section>
+      </div>
+
+      <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6">
+        <section className="space-y-8 rounded-4xl border border-[#dfe3e8] bg-[#f7f8fa] px-6 py-8 sm:px-10 sm:py-10">
+          <article>
+            <h2 className="text-3xl font-semibold leading-tight text-[#0c111d]">Why Visit This Place</h2>
+            <p className="mt-4 text-sm leading-[1.35] text-gray-700"> 
+              {place.description}
+            </p>
+          </article>
+
+          <article>
+            <h3 className="text-3xl font-semibold text-[#0c111d]">Plan Better, Travel Smarter</h3>
+            <p className="mt-3 text-sm leading-relaxed text-[#4a565f]">
+              This destination is rated {(place.grade ?? 0).toFixed(1)} and fits {place.priceRange || "all"} budgets.
+              {" "}
+              {place.isFamilyFriendly ? "It is family-friendly" : "It is better for adult groups"} and
+              {" "}
+              {place.hasParking ? "parking is available" : "parking is limited"}.
+            </p>
+          </article>
+
+          <article>
+            <h3 className="text-3xl font-semibold text-[#0c111d]">Quick Facts</h3>
+            <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="rounded-2xl border border-[#d6dce2] bg-white px-4 py-3 text-sm text-[#2d3c45]">
+                <span className="font-semibold">Type:</span> {place.type || "No type"}
+              </div>
+              <div className="rounded-2xl border border-[#d6dce2] bg-white px-4 py-3 text-sm text-[#2d3c45]">
+                <span className="font-semibold">Rating:</span> {(place.grade ?? 0).toFixed(1)}
+              </div>
+              <div className="rounded-2xl border border-[#d6dce2] bg-white px-4 py-3 text-sm text-[#2d3c45]">
+                <span className="font-semibold">Family Friendly:</span> {place.isFamilyFriendly ? "Yes" : "No"}
+              </div>
+              <div className="rounded-2xl border border-[#d6dce2] bg-white px-4 py-3 text-sm text-[#2d3c45]">
+                <span className="font-semibold">Parking:</span> {place.hasParking ? "Available" : "No"}
+              </div>
+            </div>
+
+            {place.mapsLink && place.mapsLink !== "string" ? (
+              <a
+                href={place.mapsLink}
+                target="_blank"
+                rel="noreferrer"
+                className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#f19f41] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#141e23]"
+              >
+                Open in Maps
+                <ExternalLink className="h-4 w-4" />
+              </a>
+            ) : null}
+          </article>
+        </section>
+
+        {isEditing && formData ? (
+          <section className="mt-6 rounded-4xl border border-[#dfe3e8] bg-white p-6 sm:p-7">
+            <h2 className="text-2xl font-bold text-[#1f2c33]">Edit Place</h2>
+            <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-2">
               <label className="text-sm font-medium text-[#1A3A2A]">
                 Spot Name
                 <input
@@ -354,58 +382,14 @@ export default function SpotDetailPage() {
                 type="button"
                 onClick={() => void handleSave()}
                 disabled={saving}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#AAFF00] px-5 py-3 text-sm font-semibold text-[#1A3A2A] transition hover:bg-[#97e600] disabled:opacity-70 md:col-span-2"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#d4953d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#c27d1f] disabled:opacity-70 md:col-span-2"
               >
                 <Save className="h-4 w-4" />
-                {saving ? "Saving..." : "Save Changes (PUT)"}
+                {saving ? "Saving..." : "Save Changes"}
               </button>
             </div>
-          ) : null}
-        </section>
-
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6">
-          <h2 className="mb-3 text-2xl font-bold text-[#1A3A2A]">About this spot</h2>
-          <p className="leading-relaxed text-neutral-700">{place.description}</p>
-        </section>
-
-        <section className="rounded-2xl border border-neutral-200 bg-white p-6">
-          <h2 className="mb-4 text-2xl font-bold text-[#1A3A2A]">Spot info</h2>
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <div className="rounded-xl border border-neutral-200 p-4">
-              <p className="text-sm text-neutral-500">Family Friendly</p>
-              <p className="mt-1 text-lg font-semibold text-[#1A3A2A]">{place.isFamilyFriendly ? "Yes" : "No"}</p>
-            </div>
-            <div className="rounded-xl border border-neutral-200 p-4">
-              <p className="text-sm text-neutral-500">Parking</p>
-              <p className="mt-1 text-lg font-semibold text-[#1A3A2A] inline-flex items-center gap-2">
-                <Car className="h-5 w-5" />
-                {place.hasParking ? "Available" : "No"}
-              </p>
-            </div>
-            <div className="rounded-xl border border-neutral-200 p-4">
-              <p className="text-sm text-neutral-500">Price Range</p>
-              <p className="mt-1 text-lg font-semibold text-[#1A3A2A]">{place.priceRange || "N/A"}</p>
-            </div>
-            <div className="rounded-xl border border-neutral-200 p-4">
-              <p className="text-sm text-neutral-500">Created At</p>
-              <p className="mt-1 text-lg font-semibold text-[#1A3A2A]">
-                {new Date(place.createdAt).toLocaleDateString()}
-              </p>
-            </div>
-          </div>
-
-          {place.mapsLink && place.mapsLink !== "string" ? (
-            <a
-              href={place.mapsLink}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#AAFF00] px-5 py-3 text-sm font-semibold text-[#1A3A2A] transition hover:bg-[#97e600]"
-            >
-              Open in Maps
-              <ExternalLink className="h-4 w-4" />
-            </a>
-          ) : null}
-        </section>
+          </section>
+        ) : null}
       </div>
     </div>
   );

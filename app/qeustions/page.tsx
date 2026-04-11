@@ -59,7 +59,7 @@ export default function QuestionsPage() {
             <div className="absolute -bottom-20 right-0 h-64 w-64 rounded-full bg-[#fdcb28]/18 blur-3xl" />
 
             <div className="relative h-full p-6 sm:p-8 lg:p-10">
-              <p className="inline-flex items-center gap-2 rounded-full border border-[#b9dbe3] bg-[#dcf2f7] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#0b4f5f]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-[#e6c9a8] bg-[#f5ede2] px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.2em] text-[#d4953d]">
                 <Sparkles className="h-4 w-4" />
                 Quick Trip Match
               </p>
@@ -112,14 +112,14 @@ export default function QuestionsPage() {
           <section className="rounded-[2.25rem] border border-[#d7e2e4] bg-white p-6 shadow-[0_18px_45px_rgba(6,34,43,0.08)] sm:p-8 lg:p-10">
             <div className="flex items-start justify-between gap-4">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#0b4f5f]">Your Details</p>
+                <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[#d4953d]">Your Details</p>
                 <h2 className="mt-3 text-2xl font-bold text-[#042f3b] sm:text-3xl">
                   Tell us a little about your travel preferences
                 </h2>
               </div>
               <Link
                 href="/trips"
-                className="hidden items-center gap-2 rounded-full border border-[#d7e2e4] px-4 py-2 text-sm font-semibold text-[#042f3b] transition hover:border-[#0b4f5f] hover:text-[#0b4f5f] lg:inline-flex"
+                className="hidden items-center gap-2 rounded-full border border-[#d7e2e4] px-4 py-2 text-sm font-semibold text-[#042f3b] transition hover:border-[#d4953d] hover:text-[#d4953d] lg:inline-flex"
               >
                 View Trips
                 <ArrowRight className="h-4 w-4" />
@@ -197,7 +197,7 @@ export default function QuestionsPage() {
 
             <div className="mt-8 flex items-center justify-between rounded-3xl border border-[#d7e2e4] bg-[#f8fbfc] px-4 py-3 text-sm text-[#4a5a60]">
               <span>Need inspiration?</span>
-              <Link href="/spots" className="font-semibold text-[#0b4f5f] hover:underline">
+              <Link href="/spots" className="font-semibold text-[#d4953d] hover:underline">
                 Explore spots
               </Link>
             </div>

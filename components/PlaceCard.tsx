@@ -90,7 +90,7 @@ export function PlaceCard({ place }: { place: PlaceCardData }) {
       {/* Body */}
       <div className="flex flex-col flex-1 p-4">
         <div className="flex items-start justify-between gap-2 mb-2">
-          <h3 className="text-sm font-semibold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#0F4C75] transition-colors">
+          <h3 className="text-sm font-semibold text-slate-900 leading-snug line-clamp-2 group-hover:text-[#d4953d] transition-colors">
             {place.name}
           </h3>
         </div>

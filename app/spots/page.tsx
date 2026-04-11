@@ -104,7 +104,7 @@ function CategoryChip({
       className={[
         "inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-200 whitespace-nowrap border",
         active
-          ? "bg-[#0F4C75] text-white border-[#0F4C75] shadow-sm"
+          ? "bg-[#d4953d] text-white border-[#d4953d] shadow-sm"
           : "bg-white text-slate-600 border-slate-200 hover:border-slate-300 hover:text-slate-900 hover:bg-slate-50",
       ].join(" ")}
     >
@@ -140,7 +140,7 @@ function PageButton({
       className={[
         "w-9 h-9 flex items-center justify-center rounded-lg text-sm font-medium transition-all duration-150",
         active
-          ? "bg-[#0F4C75] text-white"
+          ? "bg-[#d4953d] text-white"
           : disabled
           ? "text-slate-300 cursor-not-allowed"
           : "text-slate-600 hover:bg-slate-100 hover:text-slate-900",
@@ -225,19 +225,25 @@ export default function SpotsPage() {
   const hasActiveFilters =
     !!query || !!selectedWilaya || !!selectedCategory || !!selectedRating;
 
-  // ── Render ─────────────────────────────────────────────────────────────────
 
   return (
-    <div className="min-h-screen bg-slate-50 font-[family-name:var(--font-geist-sans,ui-sans-serif)]">
+    <div className="min-h-scree ">
+      <div 
+        className="relative overflow-hidden"
+        style={{
+          backgroundImage: 'url("/places.png")',
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundAttachment: 'fixed',
+        }}
+      >
+        {/* Dark overlay */}
+        <div className="absolute inset-0 bg-black/55" />
+        
+        <div className="pointer-events-none absolute -top-20 -right-20 w-96 h-96 rounded-full bg-[#d4953d]/40 blur-3xl opacity-50" />
+        <div className="pointer-events-none absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-[#d4953d]/20 blur-2xl opacity-50" />
 
-      {/* ── Hero ── */}
-      <div className="relative overflow-hidden bg-[#0A2E44]">
-        {/* decorative circles */}
-        <div className="pointer-events-none absolute -top-20 -right-20 w-96 h-96 rounded-full bg-[#0F4C75]/40 blur-3xl" />
-        <div className="pointer-events-none absolute bottom-0 left-1/3 w-64 h-64 rounded-full bg-[#1B6CA8]/20 blur-2xl" />
-
-        <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
-          {/* eyebrow */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-12 pb-10">
           <div className="inline-flex items-center gap-2 bg-white/10 border border-white/15 text-white/70 text-[11px] font-semibold uppercase tracking-[0.18em] px-4 py-1.5 rounded-full mb-5">
             <Compass className="w-3.5 h-3.5" />
             Explore Algeria
@@ -247,7 +253,7 @@ export default function SpotsPage() {
             <div className="max-w-2xl">
               <h1 className="text-4xl sm:text-5xl font-semibold text-white leading-[1.1] tracking-tight mb-4">
                 Discover beautiful{" "}
-                <span className="text-[#4DB8D4]">spots</span>{" "}
+                <span className="">places</span>{" "}
                 across Algeria
               </h1>
               <p className="text-white/55 text-base sm:text-lg leading-relaxed max-w-xl">
@@ -257,10 +263,10 @@ export default function SpotsPage() {
               <div className="flex flex-wrap gap-3 mt-6">
                 <Link
                   href="/spots/create"
-                  className="inline-flex items-center gap-2 bg-[#4DB8D4] hover:bg-[#3DAEC9] text-[#0A2E44] text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
+                  className="inline-flex items-center gap-2  text-sm font-semibold px-5 py-2.5 rounded-full transition-colors duration-200"
                 >
                   <Sparkles className="w-4 h-4" />
-                  Add a spot
+                  Add a place
                 </Link>
                 <button
                   onClick={() => setIsSidebarOpen(true)}
@@ -289,8 +295,6 @@ export default function SpotsPage() {
           </div>
         </div>
 
-        {/* bottom fade */}
-        <div className="h-8 bg-gradient-to-b from-transparent to-slate-50" />
       </div>
 
       {/* ── Body ── */}
@@ -369,32 +373,7 @@ export default function SpotsPage() {
                 </div>
               ))}
             </div>
-
-            {/* Results bar */}
-            <div className="flex items-center justify-between mb-5 bg-white border border-slate-200 rounded-xl px-4 py-2.5">
-              <p className="text-sm text-slate-500">
-                <span className="font-semibold text-slate-800">
-                  {filtered.length}
-                </span>{" "}
-                {filtered.length === 1 ? "spot" : "spots"} found
-                {hasActiveFilters && (
-                  <button
-                    onClick={resetFilters}
-                    className="ml-3 text-xs text-[#0F4C75] hover:underline font-medium"
-                  >
-                    Clear filters
-                  </button>
-                )}
-              </p>
-              <p className="text-sm text-slate-400">
-                Page{" "}
-                <span className="font-medium text-slate-700">{page + 1}</span>
-                {" / "}
-                <span className="font-medium text-slate-700">
-                  {clientTotalPages}
-                </span>
-              </p>
-            </div>
+        
 
             {/* Error */}
             {error && (
@@ -421,7 +400,7 @@ export default function SpotsPage() {
                 action={
                   <button
                     onClick={resetFilters}
-                    className="inline-flex items-center gap-2 bg-[#0F4C75] hover:bg-[#0A3A5C] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors"
+                    className="inline-flex items-center gap-2 bg-[#d4953d] hover:bg-[#c27d1f] text-white text-sm font-semibold px-5 py-2.5 rounded-full transition-colors"
                   >
                     <RefreshCw className="w-3.5 h-3.5" />
                     Reset filters
@@ -536,7 +515,7 @@ function SidebarContent({
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Name, city, keyword…"
-              className="w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#0F4C75]/20 focus:border-[#0F4C75] transition-all"
+              className="w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#d4953d]/20 focus:border-[#d4953d] transition-all"
             />
             {query && (
               <button
@@ -557,7 +536,7 @@ function SidebarContent({
             <select
               value={selectedWilaya}
               onChange={(e) => setSelectedWilaya(e.target.value)}
-              className="w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-[#0F4C75]/20 focus:border-[#0F4C75] transition-all cursor-pointer"
+              className="w-full pl-9 pr-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl text-slate-800 appearance-none focus:outline-none focus:ring-2 focus:ring-[#d4953d]/20 focus:border-[#d4953d] transition-all cursor-pointer"
             >
               <option value="">All wilayas</option>
               {mockStates.map((s) => (
@@ -581,8 +560,8 @@ function SidebarContent({
       </div>
 
       {/* tip */}
-      <div className="mx-5 mb-5 bg-[#0F4C75]/5 border border-[#0F4C75]/10 rounded-xl p-4">
-        <p className="text-xs font-semibold text-[#0F4C75] mb-1">
+      <div className="mx-5 mb-5 bg-[#d4953d]/5 border border-[#d4953d]/10 rounded-xl p-4">
+        <p className="text-xs font-semibold text-[#d4953d] mb-1">
           Pro tip
         </p>
         <p className="text-xs text-slate-500 leading-relaxed">
