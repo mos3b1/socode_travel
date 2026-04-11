@@ -2,11 +2,10 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Globe, Star, Users } from "lucide-react";
+import { ArrowRight, Users } from "lucide-react";
 import { FaqSection } from "@/components/FaqSection";
 import { OurServices } from "@/components/OurServices";
 import { WhyChooseUs } from "@/components/WhyChooseUs";
-// import SomeMemories from "@/components/SomeMemories";
 import CtaSection from "@/components/CtaSection";
 
 export default function HomePage() {
