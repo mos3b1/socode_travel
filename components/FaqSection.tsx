@@ -45,7 +45,7 @@ export function FaqSection() {
   const [openIndex, setOpenIndex] = useState<number | null>(null);
 
   return (
-    <section className="bg-[#f8f8f5] py-14 sm:py-20">
+    <section className=" py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <h2 className="mx-auto mb-10 max-w-3xl text-center font-bold leading-tight text-[#082f3a] sm:mb-14 sm:text-4xl">
           Everything You Need To Know
@@ -53,22 +53,26 @@ export function FaqSection() {
           Before You Travel
         </h2>
 
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 md:gap-6">
+        <div className="mx-auto max-w-4xl space-y-4">
           {faqItems.map((item, index) => {
             const isOpen = openIndex === index;
+            const buttonId = `faq-question-${index}`;
+            const panelId = `faq-answer-${index}`;
 
             return (
               <article
                 key={item.question}
-                className="rounded-[2rem] border border-[#d9dce0] bg-white/55 px-6 py-6 shadow-[0_1px_0_rgba(12,26,34,0.03)] backdrop-blur-sm sm:px-8"
+                className={`overflow-hidden rounded-4xl border border-[#d9dce0] bg-white px-6 py-6 shadow-[0_1px_0_rgba(12,26,34,0.03)] transition duration-300 sm:px-8 ${isOpen ? "shadow-[0_14px_28px_rgba(8,47,58,0.08)]" : ""}`}
               >
                 <button
                   type="button"
                   onClick={() => setOpenIndex(isOpen ? null : index)}
                   aria-expanded={isOpen}
+                  aria-controls={panelId}
+                  id={buttonId}
                   className="flex w-full cursor-pointer items-center justify-between gap-5 text-left"
                 >
-                  <span className="text-xl font-semibold leading-tight text-[#07151b]">
+                  <span className="text-lg font-semibold leading-tight text-[#07151b] sm:text-xl">
                     {item.question}
                   </span>
                   <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center text-[#0f596c]">
@@ -78,11 +82,16 @@ export function FaqSection() {
                   </span>
                 </button>
 
-                {isOpen ? (
-                  <p className="mt-5 max-w-2xl text-base leading-relaxed text-[#27414a] sm:text-lg">
+                <div
+                  id={panelId}
+                  role="region"
+                  aria-labelledby={buttonId}
+                  className={`${isOpen ? "mt-5 max-h-96 opacity-100" : "max-h-0 opacity-0"} overflow-hidden transition-all duration-300 ease-in-out`}
+                >
+                  <p className="max-w-2xl text-base leading-relaxed text-[#27414a] sm:text-lg">
                     {item.answer}
                   </p>
-                ) : null}
+                </div>
               </article>
             );
           })}
